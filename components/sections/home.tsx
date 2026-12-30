@@ -21,47 +21,6 @@ type Props = { lang: Locale; dict: Dictionary };
 
 const sectionY = "py-[clamp(80px,10vw,120px)]";
 
-export function HomeHero({ lang, dict }: Props) {
-  const h = dict.home.hero;
-  return (
-    <section
-      id="top"
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-ink-900 px-6 pt-[clamp(72px,11vw,136px)] text-center text-on-dark"
-    >
-      <Ripple size={1100} radii={[140, 240, 340, 440, 540]} className="top-[-200px] left-1/2 -translate-x-1/2 opacity-[.12]" />
-      <div className="relative mx-auto max-w-[980px]">
-        <p className="font-mono text-[11px] uppercase tracking-[.16em] text-lake-300 sm:text-[12px]">{h.eyebrow}</p>
-        <h1
-          id="hero-title"
-          className="mt-[22px] font-display text-[clamp(40px,7vw,90px)] leading-[1.02] font-medium tracking-[-0.025em] text-balance"
-        >
-          <EmTitle text={h.title} emClassName="text-lake-300" />
-        </h1>
-        <p data-speakable className="mx-auto mt-7 max-w-[680px] text-[clamp(17px,1.5vw,20px)] leading-[1.6] text-pretty text-on-dark-muted">
-          {h.lead}
-        </p>
-        <div className="mt-[38px] flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="#grupo" variant="accent" size="lg">
-            {h.ctaPrimary}
-          </ButtonLink>
-          <ButtonLink href={href(lang, "software")} variant="outline-dark" size="lg" className="gap-2 px-[26px]">
-            {h.ctaSecondary} <Icon name="arrow-up-right" size={18} />
-          </ButtonLink>
-        </div>
-      </div>
-      <Placeholder
-        label={h.media}
-        tone="dark"
-        image={images.hero}
-        sizes="(min-width: 880px) 880px, 100vw"
-        priority
-        className="relative mx-auto mt-[clamp(56px,7vw,88px)] h-[clamp(200px,28vw,340px)] max-w-[880px] rounded-t-[24px] border-b-0"
-      />
-    </section>
-  );
-}
-
 export function HomeStats({ dict }: Props) {
   const s = dict.home.stats;
   const items = [
@@ -131,19 +90,63 @@ export function HomeGroup({ lang, dict }: Props) {
             </ul>
           </article>
 
-          {[
-            { ...g.invest, icon: "landmark" },
-            { ...g.accel, icon: "trending-up" },
-          ].map((item) => (
-            <Card key={item.title} interactive className="p-7 sm:p-9">
-              <span className="flex size-12 items-center justify-center rounded-[14px] bg-lake-50 text-lake-700">
-                <Icon name={item.icon} size={22} />
-              </span>
-              <p className="mt-7 font-mono text-[11.5px] tracking-[.14em] text-muted">{item.n}</p>
-              <h3 className="mt-1.5 font-display text-[28px] text-strong">{item.title}</h3>
-              <p className="mt-2.5 text-[15.5px] leading-[1.6]">{item.desc}</p>
-            </Card>
-          ))}
+          <InvestAccelCards dict={dict} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function InvestAccelCards({ dict }: { dict: Dictionary }) {
+  const g = dict.home.group;
+  return [
+    { ...g.invest, icon: "landmark" },
+    { ...g.accel, icon: "trending-up" },
+  ].map((item) => (
+    <Card key={item.title} interactive className="p-7 sm:p-9">
+      <span className="flex size-12 items-center justify-center rounded-[14px] bg-lake-50 text-lake-700">
+        <Icon name={item.icon} size={22} />
+      </span>
+      <p className="mt-7 font-mono text-[11.5px] tracking-[.14em] text-muted">{item.n}</p>
+      <h3 className="mt-1.5 font-display text-[28px] text-strong">{item.title}</h3>
+      <p className="mt-2.5 text-[15.5px] leading-[1.6]">{item.desc}</p>
+    </Card>
+  ));
+}
+
+/** Bloco curto do grupo na home. Os ids preservam as âncoras das seções que foram para /grupo. */
+export function HomeGroupTeaser({ lang, dict }: Props) {
+  const g = dict.home.group;
+  const f = dict.footer;
+  const links = [
+    { id: "lideranca", href: href(lang, "group", "lideranca"), label: f.group.leadership },
+    { id: "governanca", href: href(lang, "group", "governanca"), label: f.group.governance },
+    { id: "imprensa", href: href(lang, "group", "imprensa"), label: f.press },
+    { id: "carreiras", href: href(lang, "careers"), label: f.group.careers },
+  ];
+  return (
+    <section id="grupo" aria-labelledby="grupo-title" className={`bg-sunken px-6 ${sectionY}`}>
+      <Container>
+        <Eyebrow>{g.eyebrow}</Eyebrow>
+        <Heading id="grupo-title" size="lg" className="mt-3.5 text-strong">
+          {g.teaserTitle}
+        </Heading>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <InvestAccelCards dict={dict} />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <ButtonLink href={href(lang, "group")} variant="secondary" size="md">
+            {g.teaserCta}
+          </ButtonLink>
+          <ul className="flex flex-wrap gap-x-6">
+            {links.map((l) => (
+              <li key={l.id} id={l.id}>
+                <Link href={l.href} className="inline-flex min-h-11 items-center font-semibold">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>
@@ -261,43 +264,6 @@ export function BrowserFrame({
   );
 }
 
-export function HomeCases({ lang, dict }: Props) {
-  const c = dict.home.cases;
-  const urls = site.cases as Record<string, string>;
-  return (
-    <section id="cases" aria-labelledby="cases-title" className={`px-6 ${sectionY}`}>
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Eyebrow>{c.eyebrow}</Eyebrow>
-            <Heading id="cases-title" size="lg" className="mt-3.5 text-strong">
-              {c.title}
-            </Heading>
-          </div>
-          <Link href={href(lang, "software", "cases")} className="inline-flex min-h-11 items-center gap-1.5 font-semibold">
-            {c.all} <Icon name="arrow-right" size={16} />
-          </Link>
-        </div>
-        <ul className="mt-10 grid gap-7 md:grid-cols-2">
-          {c.items.map((item) => (
-            <li key={item.key}>
-              <a href={urls[item.key]} target="_blank" rel="noopener" className="group block text-inherit hover:text-inherit">
-                <BrowserFrame domain={item.domain} label={`${item.name} — ${c.shot}`} image={projectShots[item.key]} className="shadow-xs transition-shadow group-hover:shadow-md" />
-                <div className="mt-[18px] flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="font-display text-[24px] text-strong group-hover:text-lake-700">{item.name}</h3>
-                  <span className="font-mono text-[11.5px] uppercase tracking-[.06em] text-muted">{item.tag}</span>
-                </div>
-                <p className="mt-1.5 text-[15px] leading-[1.6]">{item.desc}</p>
-                <span className="sr-only">{dict.common.opensInNewTab}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
-
 export function HomeLeadership({ dict }: Props) {
   const l = dict.home.leadership;
   return (
@@ -387,30 +353,6 @@ export function HomePress({ lang, dict }: Props) {
           ))}
         </ul>
       </Container>
-    </section>
-  );
-}
-
-export function HomeCareers({ lang, dict }: Props) {
-  const c = dict.home.careers;
-  return (
-    <section id="carreiras" aria-labelledby="carreiras-title" className="px-6">
-      <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-7 overflow-hidden rounded-xl bg-grad-dusk p-[clamp(28px,5vw,56px)] text-on-dark">
-        <Ripple size={420} radii={[70, 130, 190]} stroke="#B0E0D2" className="top-[-120px] right-[-80px] opacity-[.14]" />
-        <div className="relative max-w-[620px]">
-          <p className="font-mono text-[12px] uppercase tracking-[.14em] text-lake-200">{c.eyebrow}</p>
-          <h2
-            id="carreiras-title"
-            className="mt-3.5 font-display text-[clamp(30px,3.6vw,46px)] leading-[1.08] font-medium tracking-[-0.02em]"
-          >
-            {c.title}
-          </h2>
-          <p className="mt-3.5 text-[17px] leading-[1.6] text-on-dark-muted">{c.lead}</p>
-        </div>
-        <ButtonLink href={href(lang, "careers")} variant="accent" size="lg" className="relative w-full sm:w-auto">
-          {c.cta}
-        </ButtonLink>
-      </div>
     </section>
   );
 }

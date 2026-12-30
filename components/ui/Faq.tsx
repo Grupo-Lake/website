@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Eyebrow, Heading } from "./Typography";
 
@@ -10,11 +11,14 @@ export function Faq({
   eyebrow,
   title,
   items,
+  action,
 }: {
   id: string;
   eyebrow: string;
   title: string;
   items: { q: string; a: string }[];
+  /** CTA exibido após as perguntas. */
+  action?: ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-[1200px] px-6 py-[clamp(80px,10vw,120px)]">
@@ -40,6 +44,7 @@ export function Faq({
             </details>
           ))}
         </div>
+        {action && <div className="flex flex-col sm:flex-row md:col-start-2">{action}</div>}
       </div>
     </section>
   );
