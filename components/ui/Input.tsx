@@ -4,7 +4,7 @@ import { cn } from "./cn";
 type FieldProps = { label: string; error?: string; helper?: string };
 
 const fieldBox =
-  "w-full rounded-[12px] border bg-white px-3.5 font-sans text-[15px] text-strong placeholder:text-ink-400 outline-none transition-[border-color,box-shadow] duration-100 focus:border-lake-700 focus:ring-[3px] focus:ring-lake-100 focus-visible:outline-none disabled:bg-sunken";
+  "w-full rounded-[12px] border bg-white px-3.5 font-sans text-[15px] text-strong placeholder:text-muted outline-none transition-[border-color,box-shadow] duration-100 focus:border-lake-700 focus:ring-[3px] focus:ring-lake-100 focus-visible:outline-none disabled:bg-sunken";
 
 function FieldShell({ id, label, error, helper, children }: FieldProps & { id: string; children: ReactNode }) {
   return (
@@ -14,7 +14,7 @@ function FieldShell({ id, label, error, helper, children }: FieldProps & { id: s
       </label>
       {children}
       {(error || helper) && (
-        <p id={`${id}-msg`} className={cn("text-[12.5px]", error ? "text-negative-500" : "text-muted")}>
+        <p id={`${id}-msg`} className={cn("text-[12.5px]", error ? "text-negative-600" : "text-muted")}>
           {error || helper}
         </p>
       )}
