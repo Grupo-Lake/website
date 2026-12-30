@@ -21,6 +21,11 @@ const en: Dictionary = {
         "Grupo Lake grows businesses through an in-house software house, thesis-driven investments and hands-on management alongside founders. São Paulo, Brazil.",
       ogAlt: "Grupo Lake — building the future through technology and solid partnerships",
     },
+    group: {
+      title: "The group",
+      description:
+        "About Grupo Lake: software house, investments and acceleration, portfolio, leadership, governance and press. São Paulo, Brazil.",
+    },
     software: {
       title: "Software house",
       description:
@@ -112,7 +117,7 @@ const en: Dictionary = {
     groupTitle: "Group",
     softwareTitle: "Software house",
     contactTitle: "Contact",
-    group: { about: "About us", leadership: "Leadership", portfolio: "Portfolio", careers: "Careers" },
+    group: { about: "About us", leadership: "Leadership", portfolio: "Portfolio", governance: "Governance", careers: "Careers" },
     software: { services: "Services", cases: "Projects", start: "Start a project" },
     blog: "Blog and news",
     press: "Press",

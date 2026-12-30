@@ -24,6 +24,11 @@ const pt = {
         "O Grupo Lake alavanca negócios com casa de software própria, investimentos com tese definida e gestão ativa ao lado de empreendedores. São Paulo, SP.",
       ogAlt: "Grupo Lake — construindo o futuro através de tecnologia e parcerias sólidas",
     },
+    group: {
+      title: "O grupo",
+      description:
+        "Quem é o Grupo Lake: casa de software, investimentos e aceleração, portfólio, liderança, governança e imprensa. São Paulo, SP.",
+    },
     software: {
       title: "Casa de software",
       description:
@@ -115,7 +120,7 @@ const pt = {
     groupTitle: "Grupo",
     softwareTitle: "Casa de software",
     contactTitle: "Contato",
-    group: { about: "Quem somos", leadership: "Liderança", portfolio: "Portfólio", careers: "Carreiras" },
+    group: { about: "Quem somos", leadership: "Liderança", portfolio: "Portfólio", governance: "Governança", careers: "Carreiras" },
     software: { services: "Serviços", cases: "Projetos", start: "Iniciar um projeto" },
     blog: "Blog e notícias",
     press: "Imprensa",

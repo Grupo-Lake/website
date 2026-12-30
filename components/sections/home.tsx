@@ -92,7 +92,7 @@ export function HomeGroup({ lang, dict }: Props) {
         <div className="grid items-start gap-x-14 gap-y-10 md:grid-cols-2">
           <div>
             <Eyebrow>{g.eyebrow}</Eyebrow>
-            <Heading id="grupo-title" className="mt-4 text-strong">
+            <Heading as="h1" id="grupo-title" className="mt-4 text-strong">
               <EmTitle text={g.title} />
             </Heading>
           </div>
@@ -105,7 +105,7 @@ export function HomeGroup({ lang, dict }: Props) {
         <div className="mt-16 grid gap-5 md:grid-cols-2">
           <article
             id="software"
-            className="relative grid items-center gap-9 overflow-hidden rounded-xl bg-grad-dusk p-[clamp(28px,5vw,56px)] text-on-dark md:col-span-2 md:grid-cols-2"
+            className="relative grid items-center gap-9 overflow-hidden rounded-xl bg-grad-lake p-[clamp(28px,5vw,56px)] text-on-dark md:col-span-2 md:grid-cols-2"
           >
             <Ripple size={520} radii={[80, 150, 220]} stroke="#B0E0D2" className="right-[-120px] bottom-[-160px] opacity-[.14]" />
             <div className="relative">
@@ -113,7 +113,7 @@ export function HomeGroup({ lang, dict }: Props) {
               <h3 className="mt-3.5 font-display text-[clamp(32px,3.6vw,48px)] leading-[1.05] font-medium tracking-[-0.02em]">
                 {g.software.title}
               </h3>
-              <p className="mt-4 max-w-[460px] text-[17px] leading-[1.6] text-on-dark-muted">{g.software.desc}</p>
+              <p className="mt-4 max-w-[460px] text-[17px] leading-[1.6] text-lake-100">{g.software.desc}</p>
               <Link
                 href={href(lang, "software")}
                 className="mt-[22px] inline-flex min-h-11 items-center gap-1.5 font-semibold text-lake-200 hover:text-white"

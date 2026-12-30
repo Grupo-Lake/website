@@ -21,7 +21,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
   const panelRef = useRef<HTMLDivElement>(null);
 
   const links: { key: NavKey; href: string }[] = [
-    { key: "grupo", href: href(lang, "home", "grupo") },
+    { key: "grupo", href: href(lang, "group") },
     { key: "software", href: href(lang, "software") },
     { key: "portfolio", href: href(lang, "home", "portfolio") },
     { key: "carreiras", href: href(lang, "careers") },
@@ -36,7 +36,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
         ? "carreiras"
         : sub.startsWith(routes.blog)
           ? "blog"
-          : sub === "" || sub === "/"
+          : sub === routes.group
             ? "grupo"
             : null;
 
