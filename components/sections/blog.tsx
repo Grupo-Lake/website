@@ -169,7 +169,7 @@ export function BlogArticle({ lang, dict, post }: Props & { post: Post }) {
         </div>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-subtle bg-sunken p-7">
           <p className="max-w-[420px] font-display text-[22px] leading-[1.25] text-strong">{b.cta.title}</p>
-          <ButtonLink href={href(lang, "home", "contato")}>{b.cta.button}</ButtonLink>
+          <ButtonLink href={href(lang, "group", "contato")}>{b.cta.button}</ButtonLink>
         </div>
       </div>
     </article>

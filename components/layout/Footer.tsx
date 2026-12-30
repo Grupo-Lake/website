@@ -53,9 +53,10 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
         <div className="mt-9 grid grid-cols-2 gap-9 sm:grid-cols-3">
           <Column title={f.groupTitle}>
-            <li><Link className={linkCls} href={href(lang, "home", "grupo")}>{f.group.about}</Link></li>
-            <li><Link className={linkCls} href={href(lang, "home", "lideranca")}>{f.group.leadership}</Link></li>
+            <li><Link className={linkCls} href={href(lang, "group", "grupo")}>{f.group.about}</Link></li>
+            <li><Link className={linkCls} href={href(lang, "group", "lideranca")}>{f.group.leadership}</Link></li>
             <li><Link className={linkCls} href={href(lang, "home", "portfolio")}>{f.group.portfolio}</Link></li>
+            <li><Link className={linkCls} href={href(lang, "group", "governanca")}>{f.group.governance}</Link></li>
             <li><Link className={linkCls} href={href(lang, "careers")}>{f.group.careers}</Link></li>
           </Column>
           <Column title={f.softwareTitle}>
@@ -66,7 +67,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <Column title={f.contactTitle}>
             <li><a className={`${linkCls} break-all`} href={`mailto:${site.emails.contact}`}>{site.emails.contact}</a></li>
             <li><Link className={linkCls} href={href(lang, "blog")}>{f.blog}</Link></li>
-            <li><Link className={linkCls} href={href(lang, "home", "imprensa")}>{f.press}</Link></li>
+            <li><Link className={linkCls} href={href(lang, "group", "imprensa")}>{f.press}</Link></li>
           </Column>
         </div>
 

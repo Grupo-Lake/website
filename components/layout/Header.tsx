@@ -21,7 +21,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
   const panelRef = useRef<HTMLDivElement>(null);
 
   const links: { key: NavKey; href: string }[] = [
-    { key: "grupo", href: href(lang, "home", "grupo") },
+    { key: "grupo", href: href(lang, "group") },
     { key: "software", href: href(lang, "software") },
     { key: "portfolio", href: href(lang, "home", "portfolio") },
     { key: "carreiras", href: href(lang, "careers") },
@@ -36,9 +36,12 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
         ? "carreiras"
         : sub.startsWith(routes.blog)
           ? "blog"
-          : sub === "" || sub === "/"
+          : sub === routes.group
             ? "grupo"
             : null;
+
+  // A casa de software tem o próprio formulário; as demais páginas levam ao da home
+  const projectHref = href(lang, sub === routes.software ? "software" : "home", "contato");
 
   // Fecha o menu ao navegar (ajuste de estado durante o render, sem efeito)
   const [lastPath, setLastPath] = useState(pathname);
@@ -72,7 +75,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-subtle bg-paper/90 backdrop-blur-[14px] supports-[backdrop-filter]:bg-paper/[.88]">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-5 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-5 sm:px-6">
           <Link
             href={`/${lang}`}
             className="flex items-center rounded-md text-strong hover:text-strong"
@@ -102,13 +105,14 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher lang={lang} label={nav.language} />
-            <span className="hidden nav:contents">
-              <ButtonLink href={href(lang, "home", "contato")} size="sm">
-                {nav.contact}
-              </ButtonLink>
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* No celular o seletor de idioma vai para o menu, para o CTA caber no cabeçalho */}
+            <span className="hidden sm:contents">
+              <LanguageSwitcher lang={lang} label={nav.language} />
             </span>
+            <ButtonLink href={projectHref} onClick={() => setOpen(false)} size="sm" className="h-11 px-3 text-[13px] sm:px-3.5 sm:text-[14px] nav:h-9">
+              {nav.startProject}
+            </ButtonLink>
             <button
               ref={toggleRef}
               type="button"
@@ -157,15 +161,18 @@ export function Header({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) 
           </ul>
         </nav>
         <ButtonLink
-          href={href(lang, "home", "contato")}
+          href={projectHref}
           onClick={() => setOpen(false)}
           variant="accent"
           size="lg"
           full
           className="mt-5"
         >
-          {nav.talkToGroup}
+          {nav.startProject}
         </ButtonLink>
+        <div className="mt-6 flex justify-center sm:hidden">
+          <LanguageSwitcher lang={lang} label={nav.language} />
+        </div>
       </div>
     </>
   );

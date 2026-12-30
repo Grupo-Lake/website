@@ -2,20 +2,18 @@ import type { Metadata } from "next";
 import { hasLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { buildMetadata, faqJsonLd, webPageJsonLd } from "@/lib/seo";
+import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/Decor";
 import { Faq } from "@/components/ui/Faq";
+import { HomeGroupTeaser } from "@/components/sections/home";
 import {
-  HomeCareers,
-  HomeCases,
-  HomeContact,
-  HomeGovernance,
-  HomeGroup,
-  HomeHero,
-  HomeLeadership,
-  HomePortfolio,
-  HomePress,
-  // HomeStats,
-} from "@/components/sections/home";
+  SoftwareCases,
+  SoftwareContact,
+  SoftwareHero,
+  SoftwareProcess,
+  SoftwareServices,
+  SoftwareWhy,
+} from "@/components/sections/software";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -36,22 +34,35 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) return null;
   const dict = await getDictionary(lang);
   const props = { lang, dict };
+  const faq = dict.software.faq.items;
 
   return (
     <>
-      <HomeHero {...props} />
-      {/* <HomeStats {...props} /> */}
-      <HomeGroup {...props} />
-      <HomePortfolio {...props} />
-      <HomeCases {...props} />
-      <HomeLeadership {...props} />
-      <HomeGovernance {...props} />
-      <HomePress {...props} />
-      <HomeCareers {...props} />
-      <HomeContact {...props} />
-      <div className="bg-sunken">
-        <Faq id="faq" eyebrow={dict.common.faqEyebrow} title={dict.home.faq.title} items={dict.home.faq.items} />
+      <SoftwareHero hero={dict.home.hero} projectsHref="#portfolio" proof={dict.home.hero.proof} />
+      {/* Âncoras "portfolio" e "software": já eram usadas por links existentes para a home */}
+      <div id="portfolio">
+        <SoftwareCases {...props} />
       </div>
+      <div id="software" className="border-t border-subtle">
+        <SoftwareServices {...props} />
+      </div>
+      <SoftwareProcess {...props} />
+      <SoftwareWhy {...props} />
+      <Faq
+        id="faq"
+        eyebrow={dict.common.faqEyebrow}
+        title={dict.home.hiringFaqTitle}
+        items={faq}
+        action={
+          <ButtonLink href="#contato" variant="accent" size="lg">
+            {dict.home.hero.ctaPrimary}
+          </ButtonLink>
+        }
+      />
+      <div className="border-t border-subtle">
+        <SoftwareContact {...props} />
+      </div>
+      <HomeGroupTeaser {...props} />
       <JsonLd
         data={[
           webPageJsonLd({
@@ -60,7 +71,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             name: dict.meta.home.title,
             description: dict.meta.home.description,
           }),
-          faqJsonLd(dict.home.faq.items),
+          faqJsonLd(faq),
         ]}
       />
     </>

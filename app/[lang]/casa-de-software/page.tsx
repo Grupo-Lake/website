@@ -69,7 +69,7 @@ export default async function SoftwarePage({ params }: PageProps<"/[lang]/casa-d
 
   return (
     <>
-      <SoftwareHero {...props} />
+      <SoftwareHero hero={sw.hero} projectsHref="#cases" />
       <SoftwareServices {...props} />
       <SoftwareProcess {...props} />
       <SoftwareCases {...props} />

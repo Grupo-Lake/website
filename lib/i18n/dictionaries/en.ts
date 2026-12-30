@@ -16,10 +16,15 @@ const en: Dictionary = {
       "São Paulo",
     ],
     home: {
-      title: "Grupo Lake — software, investments and business acceleration",
+      title: "Grupo Lake — websites, platforms and app development",
       description:
-        "Grupo Lake grows businesses through an in-house software house, thesis-driven investments and hands-on management alongside founders. São Paulo, Brazil.",
-      ogAlt: "Grupo Lake — building the future through technology and solid partnerships",
+        "We build your business's website, platform or app. Product, design, engineering and testing in one team. We reply within 2 business days.",
+      ogAlt: "Grupo Lake — we build your business's website, platform or app",
+    },
+    group: {
+      title: "The group",
+      description:
+        "About Grupo Lake: software house, investments and acceleration, portfolio, leadership, governance and press. São Paulo, Brazil.",
     },
     software: {
       title: "Software house",
@@ -95,8 +100,7 @@ const en: Dictionary = {
       carreiras: "Careers",
       blog: "Blog",
     },
-    contact: "Contact",
-    talkToGroup: "Talk to the group",
+    startProject: "Start a project",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNav: "Main navigation",
@@ -112,7 +116,7 @@ const en: Dictionary = {
     groupTitle: "Group",
     softwareTitle: "Software house",
     contactTitle: "Contact",
-    group: { about: "About us", leadership: "Leadership", portfolio: "Portfolio", careers: "Careers" },
+    group: { about: "About us", leadership: "Leadership", portfolio: "Portfolio", governance: "Governance", careers: "Careers" },
     software: { services: "Services", cases: "Projects", start: "Start a project" },
     blog: "Blog and news",
     press: "Press",
@@ -159,13 +163,14 @@ const en: Dictionary = {
 
   home: {
     hero: {
-      eyebrow: "Strategic management · Innovation · Acceleration",
-      title: { a: "Building the future through", em: "technology", b: "and solid partnerships." },
-      lead: "Grupo Lake is a strategic group that grows businesses through its software house, thesis-driven investments and hands-on management alongside founders.",
-      ctaPrimary: "Meet the group",
-      ctaSecondary: "Software house",
-      media: "Corporate photo / video",
+      eyebrow: "Software house · Grupo Lake",
+      title: { a: "We build", em: "the website, platform or app", b: "your business needs." },
+      lead: "Product, design, engineering and testing in one team, with a single owner from start to finish. We reply within 2 business days with a discovery proposal.",
+      ctaPrimary: "Start a project",
+      ctaSecondary: "See projects",
+      proof: "Already live: OPAM Karatê · CODEC Congress · Lake Finance (beta) · QA for Haze",
     },
+    hiringFaqTitle: "Questions about hiring software development.",
     stats: {
       label: "Grupo Lake in numbers",
       products: "digital products delivered",
@@ -176,6 +181,8 @@ const en: Dictionary = {
     group: {
       eyebrow: "Who we are",
       title: { a: "Three integrated fronts.", em: "One", b: "value thesis." },
+      teaserTitle: "We also invest in and accelerate businesses.",
+      teaserCta: "Meet the group",
       p1: "We believe technology is the main growth lever of any business. That is why Grupo Lake operates as the parent brand of an integrated ecosystem: combining in-house software development with capital, proprietary ventures and strategic management.",
       p2: "We act as partners and builders: we engineer platforms like Lake Finance and Vocato Career, accelerate partner companies and follow every initiative with governance, clear goals and regular reporting.",
       software: {
@@ -237,28 +244,6 @@ const en: Dictionary = {
       ],
       partnerCta: "Learn more",
     },
-    cases: {
-      eyebrow: "Built by the software house",
-      title: "Delivered projects.",
-      all: "All projects",
-      shot: "Website screenshot",
-      items: [
-        {
-          key: "opam",
-          name: "OPAM Karatê",
-          domain: "karateopam.com.br",
-          tag: "Corporate website",
-          desc: "Digital presence for the São Paulo Karate Organization: events, members and official communication.",
-        },
-        {
-          key: "codec",
-          name: "CODEC Congress",
-          domain: "congressocodec.com.br",
-          tag: "Event platform",
-          desc: "The congress website, bringing schedule, speakers and registration together in one place.",
-        },
-      ],
-    },
     leadership: {
       eyebrow: "Leadership",
       quote: {
@@ -286,12 +271,6 @@ const en: Dictionary = {
       title: "Group news.",
       kit: "Press kit",
       all: "See all posts",
-    },
-    careers: {
-      eyebrow: "Careers",
-      title: "Build businesses with us.",
-      lead: "Engineering, product, design and business. Small teams, real autonomy and direct impact on the portfolio.",
-      cta: "See openings",
     },
     contact: {
       eyebrow: "Contact",

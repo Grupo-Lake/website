@@ -19,10 +19,15 @@ const pt = {
       "São Paulo",
     ],
     home: {
-      title: "Grupo Lake — software, investimentos e aceleração de negócios",
+      title: "Grupo Lake — desenvolvimento de sites, plataformas e apps",
       description:
-        "O Grupo Lake alavanca negócios com casa de software própria, investimentos com tese definida e gestão ativa ao lado de empreendedores. São Paulo, SP.",
-      ogAlt: "Grupo Lake — construindo o futuro através de tecnologia e parcerias sólidas",
+        "Desenvolvemos o site, a plataforma ou o app do seu negócio. Produto, design, engenharia e testes no mesmo time. Retorno em até 2 dias úteis.",
+      ogAlt: "Grupo Lake — desenvolvemos o site, a plataforma ou o app do seu negócio",
+    },
+    group: {
+      title: "O grupo",
+      description:
+        "Quem é o Grupo Lake: casa de software, investimentos e aceleração, portfólio, liderança, governança e imprensa. São Paulo, SP.",
     },
     software: {
       title: "Casa de software",
@@ -98,8 +103,7 @@ const pt = {
       carreiras: "Carreiras",
       blog: "Blog",
     },
-    contact: "Contato",
-    talkToGroup: "Fale com o grupo",
+    startProject: "Iniciar um projeto",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     mainNav: "Navegação principal",
@@ -115,7 +119,7 @@ const pt = {
     groupTitle: "Grupo",
     softwareTitle: "Casa de software",
     contactTitle: "Contato",
-    group: { about: "Quem somos", leadership: "Liderança", portfolio: "Portfólio", careers: "Carreiras" },
+    group: { about: "Quem somos", leadership: "Liderança", portfolio: "Portfólio", governance: "Governança", careers: "Carreiras" },
     software: { services: "Serviços", cases: "Projetos", start: "Iniciar um projeto" },
     blog: "Blog e notícias",
     press: "Imprensa",
@@ -162,13 +166,14 @@ const pt = {
 
   home: {
     hero: {
-      eyebrow: "Gestão estratégica · Inovação · Aceleração",
-      title: { a: "Construindo o futuro através de", em: "tecnologia", b: "e parcerias sólidas." },
-      lead: "O Grupo Lake é um grupo estratégico que alavanca negócios por meio de sua casa de software, de investimentos com tese definida e de gestão ativa ao lado dos empreendedores.",
-      ctaPrimary: "Conheça o grupo",
-      ctaSecondary: "Casa de software",
-      media: "Foto / vídeo institucional",
+      eyebrow: "Casa de software · Grupo Lake",
+      title: { a: "Desenvolvemos", em: "o site, a plataforma ou o app", b: "do seu negócio." },
+      lead: "Produto, design, engenharia e testes no mesmo time, com um responsável do início ao fim. Retornamos em até 2 dias úteis com uma proposta de diagnóstico.",
+      ctaPrimary: "Iniciar um projeto",
+      ctaSecondary: "Ver projetos",
+      proof: "Já no ar: OPAM Karatê · Congresso CODEC · Lake Finance (beta) · QA do Haze",
     },
+    hiringFaqTitle: "Perguntas sobre contratar software.",
     stats: {
       label: "O Grupo Lake em números",
       products: "produtos digitais entregues",
@@ -179,6 +184,8 @@ const pt = {
     group: {
       eyebrow: "Quem somos",
       title: { a: "Três frentes integradas.", em: "Uma", b: "tese de valor." },
+      teaserTitle: "Também investimos e aceleramos negócios.",
+      teaserCta: "Conheça o grupo",
       p1: "Acreditamos que a tecnologia é a principal alavanca de crescimento de um negócio. Por isso, o Grupo Lake atua como a marca-mãe de um ecossistema integrado: combinamos capacidade própria de desenvolvimento de software com capital, ventures proprietárias e gestão estratégica.",
       p2: "Atuamos como sócios e construtores: concebemos plataformas como Lake Finance e Vocato Career, aceleramos empresas parceiras e acompanhamos cada iniciativa com governança, metas claras e prestação de contas periódica.",
       software: {
@@ -240,28 +247,6 @@ const pt = {
       ],
       partnerCta: "Conhecer",
     },
-    cases: {
-      eyebrow: "Feito pela casa de software",
-      title: "Projetos entregues.",
-      all: "Todos os projetos",
-      shot: "Screenshot do site",
-      items: [
-        {
-          key: "opam",
-          name: "OPAM Karatê",
-          domain: "karateopam.com.br",
-          tag: "Site institucional",
-          desc: "Presença digital da Organização Paulista de Karatê: eventos, filiados e comunicação oficial.",
-        },
-        {
-          key: "codec",
-          name: "Congresso CODEC",
-          domain: "congressocodec.com.br",
-          tag: "Plataforma de evento",
-          desc: "Site do congresso com programação, palestrantes e inscrições reunidos em um só lugar.",
-        },
-      ],
-    },
     leadership: {
       eyebrow: "Liderança",
       quote: {
@@ -289,12 +274,6 @@ const pt = {
       title: "Notícias do grupo.",
       kit: "Kit de imprensa",
       all: "Ver todas as publicações",
-    },
-    careers: {
-      eyebrow: "Carreiras",
-      title: "Construa negócios com a gente.",
-      lead: "Engenharia, produto, design e negócios. Times pequenos, autonomia real e impacto direto no portfólio.",
-      cta: "Ver vagas",
     },
     contact: {
       eyebrow: "Contato",

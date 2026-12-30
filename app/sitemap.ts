@@ -7,6 +7,7 @@ import { routes, type RouteKey } from "@/lib/routes";
 /** "ri" fica fora até o portal de investidores ser lançado. */
 const indexed: { route: RouteKey; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { route: "home", priority: 1, changeFrequency: "weekly" },
+  { route: "group", priority: 0.6, changeFrequency: "monthly" },
   { route: "software", priority: 0.9, changeFrequency: "monthly" },
   { route: "careers", priority: 0.8, changeFrequency: "weekly" },
   { route: "blog", priority: 0.7, changeFrequency: "weekly" },

@@ -3,6 +3,7 @@ import type { Locale } from "./i18n/config";
 /** Slugs são compartilhados entre idiomas; só o prefixo /pt | /en muda. */
 export const routes = {
   home: "",
+  group: "/grupo",
   software: "/casa-de-software",
   careers: "/carreiras",
   blog: "/blog",

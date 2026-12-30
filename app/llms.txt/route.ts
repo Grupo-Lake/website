@@ -28,14 +28,16 @@ ${pt.software.services.items.map((s) => `- ${s.t}: ${s.d}`).join("\n")}
 ## Portfólio e projetos
 - Lake Finance (${site.portfolio.lakeFinance}): ${pt.home.portfolio.lakeFinance.desc} ${pt.home.portfolio.lakeFinance.status}.
 ${pt.home.portfolio.partners.map((p) => `- ${p.name} (${p.badge}): ${p.desc}`).join("\n")}
-${pt.home.cases.items.map((c) => `- ${c.name} (${c.domain}): ${c.desc}`).join("\n")}
+${pt.software.cases.items.filter((c) => c.key in site.cases).map((c) => `- ${c.name} (${c.domain}): ${c.desc}`).join("\n")}
 
 ## Páginas
-- [Início](${url("pt", routes.home)}): visão geral do grupo, portfólio, governança e contato
+- [Início](${url("pt", routes.home)}): desenvolvimento de sites, plataformas e apps, projetos entregues e briefing
+- [O grupo](${url("pt", routes.group)}): quem somos, portfólio, liderança, governança, imprensa e contato
 - [Casa de software](${url("pt", routes.software)}): serviços, método em cinco etapas, projetos e briefing
 - [Carreiras](${url("pt", routes.careers)}): valores, benefícios, vagas e processo seletivo
 - [Blog e notícias](${url("pt", routes.blog)}): notícias do grupo e artigos sobre software, finanças pessoais, Open Finance, IA e LGPD
 - [Home (English)](${url("en", routes.home)})
+- [The group (English)](${url("en", routes.group)})
 - [Software house (English)](${url("en", routes.software)})
 - [Careers (English)](${url("en", routes.careers)})
 

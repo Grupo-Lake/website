@@ -16,12 +16,21 @@ type Props = { lang: Locale; dict: Dictionary };
 
 const sectionY = "py-[clamp(80px,10vw,120px)]";
 
-export function SoftwareHero({ dict }: Props) {
-  const h = dict.software.hero;
+export function SoftwareHero({
+  hero: h,
+  projectsHref,
+  proof,
+}: {
+  hero: Dictionary["software"]["hero"];
+  projectsHref: string;
+  /** Linha de prova abaixo dos CTAs. */
+  proof?: string;
+}) {
   return (
     <section
+      id="top"
       aria-labelledby="sw-hero-title"
-      className="relative overflow-hidden bg-grad-dusk px-6 pt-[clamp(72px,10vw,128px)] pb-[clamp(72px,9vw,112px)] text-on-dark"
+      className="relative overflow-hidden bg-grad-lake px-6 pt-[clamp(72px,10vw,128px)] pb-[clamp(72px,9vw,112px)] text-on-dark"
     >
       <Ripple size={900} radii={[120, 220, 320, 420]} stroke="#B0E0D2" className="top-[-240px] right-[-260px] opacity-[.14]" />
       <Container className="relative">
@@ -32,17 +41,18 @@ export function SoftwareHero({ dict }: Props) {
         >
           <EmTitle text={h.title} emClassName="text-lake-200" />
         </h1>
-        <p data-speakable className="mt-6 max-w-[620px] text-[clamp(17px,1.5vw,20px)] leading-[1.6] text-on-dark-muted">
+        <p data-speakable className="mt-6 max-w-[620px] text-[clamp(17px,1.5vw,20px)] leading-[1.6] text-lake-100">
           {h.lead}
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="#contato" variant="accent" size="lg">
             {h.ctaPrimary}
           </ButtonLink>
-          <ButtonLink href="#cases" variant="outline-dark" size="lg" className="border-white/28 px-[26px]">
+          <ButtonLink href={projectsHref} variant="outline-dark" size="lg" className="border-white/28 px-[26px]">
             {h.ctaSecondary}
           </ButtonLink>
         </div>
+        {proof && <p className="mt-8 border-t border-white/18 pt-5 text-[14.5px] leading-relaxed text-lake-100">{proof}</p>}
       </Container>
     </section>
   );
